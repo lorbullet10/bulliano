@@ -1,5 +1,10 @@
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const savedTheme = localStorage.getItem("bulliano-theme");
+const currentYear = String(new Date().getFullYear());
+
+document.querySelectorAll("[data-year]").forEach((node) => {
+  node.textContent = currentYear;
+});
 
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
