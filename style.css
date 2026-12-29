@@ -76,7 +76,7 @@ body.gaming-page {
 
 .hero {
   text-align: center;
-  padding: 3.2rem 5% 1.4rem;
+  padding: 2.1rem 5% 0;
 }
 
 .hero h1 {
@@ -105,7 +105,7 @@ body.gaming-page {
 .home-connect {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0.4rem 5% 2rem;
+  padding: 4.25rem 5% 2rem;
   scroll-margin-top: 1rem;
 }
 
@@ -1590,7 +1590,11 @@ html[data-theme="light"] .theme-switch-bulb {
   }
 
   .hero {
-    padding: 2rem 5% 1.1rem;
+    padding: 1.15rem 5% 0;
+  }
+
+  .home-connect {
+    padding-top: 4rem;
   }
 
   .home-connect .socials-logo {
