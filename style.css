@@ -4,6 +4,11 @@
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   position: relative;
   font-family: system-ui, -apple-system, sans-serif;
@@ -135,69 +140,6 @@ footer {
   max-width: 1100px;
   margin: 0 auto;
   padding: 3rem 5%;
-}
-
-.books-page main.container {
-  position: relative;
-  isolation: isolate;
-}
-
-.coming-soon-wall {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: minmax(74px, auto);
-  align-content: space-around;
-  justify-items: center;
-  gap: 1.25rem 0.75rem;
-  overflow: hidden;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.coming-soon-wall span {
-  display: grid;
-  width: min(100%, 160px);
-  min-height: 46px;
-  place-items: center;
-  padding: 0.45rem 0.25rem;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 900;
-  text-align: center;
-  background: linear-gradient(180deg, #c52b39 0 72%, #8e1622 72%);
-  border: 2px solid #e63946;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  transform: rotate(-5deg);
-}
-
-.coming-soon-wall span:nth-child(3n + 2) {
-  transform: rotate(5deg);
-}
-
-.books-page main.container > section {
-  position: relative;
-  z-index: 1;
-}
-
-.books-page .featured-book {
-  background-color: rgba(24, 24, 24, 0.84);
-}
-
-.books-page .book-card {
-  background-color: #181818;
-}
-
-@media (max-width: 640px) {
-  .coming-soon-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .coming-soon-wall span {
-    width: min(100%, 140px);
-  }
 }
 
 /* Featured Release Hero */
@@ -535,6 +477,7 @@ footer {
 .youtube-carousel {
   margin-top: 1.2rem;
   padding: 1.2rem;
+  overflow: hidden;
   background-color: #181818;
   border: 1px solid #2a2a2a;
   border-radius: 12px;
@@ -858,6 +801,7 @@ audio {
   text-decoration: none;
   font-weight: 600;
   cursor: pointer;
+  overflow-wrap: anywhere;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1122,110 +1066,20 @@ audio {
 }
 
 .book-hero-cover {
-  width: 220px;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center;
   border-radius: 6px;
   background-color: #252525;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
-.book-card-cover {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  margin-bottom: 1rem;
-  border-radius: 6px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-}
-
-.coming-soon-cover {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: #222222;
-}
-
-.coming-soon-cover::before {
-  position: absolute;
-  z-index: -1;
-  inset: -8px;
-  background:
-    linear-gradient(135deg, rgba(20, 20, 20, 0.45), rgba(8, 8, 8, 0.78)),
-    radial-gradient(ellipse at 50% 35%, #777777 0%, #3b3b3b 42%, #171717 100%);
-  filter: blur(2px);
-  content: "";
-}
-
-.coming-soon-cover::after {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  left: 0;
-  padding: 0.7rem 0.35rem;
-  color: #ffffff;
-  background: linear-gradient(90deg, #8e1622, #c52b39 50%, #8e1622);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
-  content: "COMING SOON";
-  font-size: 0.8rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  line-height: 1.3;
-  text-align: center;
-  text-shadow: 0 1px 2px #30070b;
-  transform: translateY(-50%);
-}
-
-.book-catalog h2 {
-  font-size: 1.8rem;
-  margin-bottom: 0.4rem;
-}
-
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.8rem;
-  margin-top: 1.8rem;
-}
-
-.book-card {
-  position: relative;
-  overflow: hidden;
-  background-color: #181818;
-  padding: 1.4rem;
-  border-radius: 10px;
-  border: 1px solid #2a2a2a;
-  display: flex;
-  flex-direction: column;
-}
-
-.book-card img {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  border-radius: 6px;
-  background-color: #252525;
-  margin-bottom: 1rem;
-}
-
-.genre-tag {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #e63946;
-  letter-spacing: 1px;
-  margin-bottom: 0.3rem;
-}
-
-.book-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.book-summary {
-  color: #bbbbbb;
-  font-size: 0.9rem;
-  margin-bottom: 1.2rem;
-  flex-grow: 1;
+.featured-book .release-desc {
+  margin-bottom: 0.8rem;
+  color: #cccccc;
 }
 
 /* Socials & Other Work Page Styles */
@@ -1310,6 +1164,37 @@ audio {
 .other-work h2 {
   font-size: 1.8rem;
   margin-bottom: 0.4rem;
+}
+
+.booking-rates {
+  margin: 1rem 0 1.2rem;
+}
+
+.booking-rates h4 {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.booking-rates ul {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.booking-rates li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  background-color: #252525;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+}
+
+.booking-rates strong {
+  color: #e63946;
+  white-space: nowrap;
 }
 
 .cta-button,
@@ -1444,7 +1329,6 @@ html[data-theme="light"] .youtube-video-card,
 html[data-theme="light"] .clip-carousel,
 html[data-theme="light"] .release-card:not(.fortnite-profile-card):not(.twitch-profile-card),
 html[data-theme="light"] .featured-book,
-html[data-theme="light"] .book-card,
 html[data-theme="light"] .social-pill,
 html[data-theme="light"] .embed-placeholder {
   color: #292521;
@@ -1454,13 +1338,17 @@ html[data-theme="light"] .embed-placeholder {
 
 html[data-theme="light"] .card p,
 html[data-theme="light"] .release-type,
-html[data-theme="light"] .book-summary,
 html[data-theme="light"] .release-desc,
 html[data-theme="light"] .release-meta,
 html[data-theme="light"] .socials-header p,
 html[data-theme="light"] .youtube-carousel-controls span,
 html[data-theme="light"] .platform-tracklist li {
   color: #625c55;
+}
+
+html[data-theme="light"] .booking-rates li {
+  background-color: #f3f0e9;
+  border-color: #d7d0c5;
 }
 
 html[data-theme="light"] .platform-tracklist {
@@ -1492,12 +1380,107 @@ html[data-theme="light"] .theme-switch-bulb {
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
 }
 
+@media (max-width: 800px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    padding: 1rem 5%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 0.7rem 1rem;
+  }
+
+  .hero {
+    padding: 3rem 5%;
+  }
+
+  .container {
+    padding: 2rem 5%;
+  }
+
+  .featured-release,
+  .featured-book {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.4rem;
+    gap: 1.4rem;
+  }
+
+  .featured-cover {
+    width: min(100%, 280px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+  }
+
+  .featured-info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .badge {
+    white-space: nowrap;
+  }
+
+  .gaming-profile-preview {
+    display: none;
+    left: 0;
+    right: auto;
+    width: min(320px, calc(100vw - 2rem));
+    transform: none;
+  }
+
+  .gaming-social-button:hover .gaming-profile-preview,
+  .gaming-social-button:focus-visible .gaming-profile-preview,
+  .profile-preview-trigger:hover .gaming-profile-preview,
+  .profile-preview-trigger:focus-visible .gaming-profile-preview {
+    display: grid;
+    transform: none;
+  }
+
+  .featured-info h1,
+  .gaming-hero h1,
+  .socials-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .gaming-hero {
+    padding: 2rem 1.3rem;
+  }
+
+  .gaming-social-button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .socials-logo {
+    width: min(100%, 200px);
+    height: auto;
+  }
+}
+
 @media (max-width: 600px) {
   .theme-switch {
     bottom: 8px;
     right: 8px;
     transform: scale(0.82);
     transform-origin: bottom right;
+  }
+
+  .book-hero-cover {
+    width: min(100%, 240px);
+    margin: 0 auto;
+  }
+
+  .featured-book {
+    justify-content: center;
+  }
+
+  .booking-rates li {
+    flex-wrap: wrap;
   }
 }
 
