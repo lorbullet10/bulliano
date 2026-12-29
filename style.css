@@ -76,7 +76,7 @@ body.gaming-page {
 
 .hero {
   text-align: center;
-  padding: 5rem 5%;
+  padding: 3.2rem 5% 1.4rem;
 }
 
 .hero h1 {
@@ -99,14 +99,27 @@ body.gaming-page {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
-  padding: 2rem 5% 3rem;
+  padding: 0.5rem 5% 3.2rem;
 }
 
 .home-connect {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem 5% 4rem;
+  padding: 0.4rem 5% 2rem;
   scroll-margin-top: 1rem;
+}
+
+.home-connect .socials-header {
+  margin-bottom: 1.4rem;
+}
+
+.home-connect .socials-logo {
+  width: 200px;
+  height: 234px;
+}
+
+.home-connect .social-links-stack {
+  margin-bottom: 2.2rem;
 }
 
 .home-connect .other-work {
@@ -1577,7 +1590,12 @@ html[data-theme="light"] .theme-switch-bulb {
   }
 
   .hero {
-    padding: 3rem 5%;
+    padding: 2rem 5% 1.1rem;
+  }
+
+  .home-connect .socials-logo {
+    width: min(100%, 168px);
+    height: auto;
   }
 
   .container {
