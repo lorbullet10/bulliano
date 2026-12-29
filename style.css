@@ -1194,6 +1194,36 @@ audio {
   margin-bottom: 1rem;
 }
 
+.chapter-films {
+  display: grid;
+  gap: 1.3rem;
+  margin: 0 0 1.6rem;
+}
+
+.chapter-film {
+  margin: 0;
+}
+
+.chapter-film figcaption {
+  margin-bottom: 0.5rem;
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.chapter-film video {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  margin: 0 auto;
+  background-color: #000000;
+  border-radius: 8px;
+}
+
 .reader-article p {
   margin-bottom: 1.05rem;
 }
@@ -1497,6 +1527,10 @@ html[data-theme="light"] .reader-byline,
 html[data-theme="light"] .reader-copyright,
 html[data-theme="light"] .scene-break {
   color: #625c55;
+}
+
+html[data-theme="light"] .chapter-film figcaption {
+  color: #292521;
 }
 
 html[data-theme="light"] .reader-copyright {
